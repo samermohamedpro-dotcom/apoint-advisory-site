@@ -670,3 +670,14 @@ html.anime .avance i::after { content: ''; position: absolute; right: -4px; top:
 .tel-shemsu .t-avance i.on { background: var(--shemsu); }
 /* L'onglet ouvert reste à l'ENCRE : c'est un texte, et le cuir n'en colore jamais (charte § 3).
    L'app fait de même (9-SHEMSU, 1bb0199) ; vu le 25/09/2026 par la session du produit. */
+
+/* ── L'accompagnement, « la carte du restaurant » — choisie par Samer le 10/12/2026 (B) ──
+   Une pièce par ligne, son texte à gauche et son prix à droite ; empilés sous 720 px. */
+.lignes-accomp { margin-top: clamp(32px, 4vw, 56px); }
+.ligne-accomp { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 20px 0; box-shadow: inset 0 1px 0 var(--encre); }
+.ligne-accomp .ligne-quoi p { margin-top: 8px; color: var(--gris); font-size: 16px; max-width: 34em; }
+.ligne-accomp .option-prix { color: var(--encre); font-weight: 600; font-size: 18px; }
+@media (min-width: 720px) {
+  .ligne-accomp { grid-template-columns: minmax(0, 1fr) minmax(240px, auto); column-gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .ligne-accomp .ligne-prix { text-align: right; }
+}

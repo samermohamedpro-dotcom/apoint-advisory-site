@@ -61,6 +61,13 @@
      jamais un fond de page, jamais le point des logos, qui reste or (CHARTE.md § 3). */
   --shemsu: #6b3a24;
   --filet: #e4e6ea;
+  /* L'ORANGE — le second accent, voulu par Samer le 11/12/2026 : il guide l'œil vers
+     l'accompagnement, là où l'entreprise gagne le plus. Deux valeurs, parce qu'une seule ne
+     passe pas partout : `--orange` (vif) pour les aplats, avec de l'ENCRE dessus (5,6 : 1) ;
+     `--orange-texte` (plus sombre) pour le texte sur papier (4,8 : 1, AA). Voir § « L'orange »
+     en bas de ce fichier. */
+  --orange: #f26b1d;
+  --orange-texte: #c2410c;
 
   /* Les trois voix de la même police. Georama n'a pas de taille optique : la
      largeur et la graisse font tout. 62,5 est sa largeur la plus serrée. */
@@ -684,3 +691,25 @@ html.anime .avance i::after { content: ''; position: absolute; right: -4px; top:
   .ligne-accomp { grid-template-columns: minmax(0, 1fr) minmax(240px, auto); column-gap: clamp(24px, 4vw, 64px); align-items: start; }
   .ligne-accomp .ligne-prix { text-align: right; }
 }
+
+/* ── L'orange : l'accompagnement, et rien d'autre ─────────────────────────────
+   Choisi par Samer le 11/12/2026 sur captures comparées : la barre en A (le mot en orange
+   foncé et son point), les prix en orange, et les blocs en aplat orange (le haut de la page
+   Accompagnement, son appel final, et la section « accompagnement » des tarifs).
+   RÈGLE : l'orange ne vit que sur l'accompagnement — le jour où il est partout, il ne guide
+   plus personne. Sur un aplat orange, tout est à l'ENCRE (le prix aussi : orange sur orange
+   ne se lit pas). Sur le papier, le texte orange est `--orange-texte`, jamais `--orange`. */
+.tete-nav a.nav-accomp { color: var(--orange-texte); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+.tete-nav a.nav-accomp::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.menu-mobile a.nav-accomp { color: var(--orange-texte); }
+/* Sur le haut orange, l'en-tête (translucide) tourne au pêche et le mot orange y perd son
+   contraste : sur cette page seulement, il est presque opaque. */
+.page-accompagnement .tete { background: rgba(247,247,245,.96); }
+.ligne-accomp { box-shadow: inset 0 2px 0 var(--orange); }
+.ligne-accomp .option-prix, .ligne-accomp .montant-petit { color: var(--orange-texte); }
+.page-accompagnement .sec-tete, .page-accompagnement .final, #accompagnement { background: var(--orange); }
+.page-accompagnement .sec-tete .chapo, .page-accompagnement .final .final-delai,
+#accompagnement .chapo, #accompagnement .point p, #accompagnement .niveau-par, #accompagnement .option-note { color: var(--encre); }
+#accompagnement .point { box-shadow: inset 0 1px 0 var(--encre); }
+.page-accompagnement .final .btn-primaire, #accompagnement .btn-second { background: var(--encre); color: var(--papier); box-shadow: none; }
+.page-accompagnement .final .btn-second { box-shadow: inset 0 0 0 1px var(--encre); }

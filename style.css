@@ -693,15 +693,26 @@ html.anime .avance i::after { content: ''; position: absolute; right: -4px; top:
 }
 
 /* ── L'orange : l'accompagnement, et rien d'autre ─────────────────────────────
-   Choisi par Samer le 11/12/2026 sur captures comparées : la barre en A (le mot en orange
-   foncé et son point), les prix en orange, et les blocs en aplat orange (le haut de la page
+   Choisi par Samer le 11/12/2026 sur captures comparées : la barre (un point orange devant
+   le mot, voir plus bas), les prix en orange, et les blocs en aplat orange (le haut de la page
    Accompagnement, son appel final, et la section « accompagnement » des tarifs).
    RÈGLE : l'orange ne vit que sur l'accompagnement — le jour où il est partout, il ne guide
    plus personne. Sur un aplat orange, tout est à l'ENCRE (le prix aussi : orange sur orange
    ne se lit pas). Sur le papier, le texte orange est `--orange-texte`, jamais `--orange`. */
-.tete-nav a.nav-accomp { color: var(--orange-texte); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
-.tete-nav a.nav-accomp::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
-.menu-mobile a.nav-accomp { color: var(--orange-texte); }
+/* Un POINT orange devant le mot, et rien d'autre : le texte reste de la couleur des autres
+   liens. Une première version colorait le mot lui-même ; Samer l'a refusée le 12/12/2026 —
+   un seul lien en couleur se lit comme « vous êtes sur cette page ». La page où l'on est se
+   marque désormais autrement, par un SOULIGNEMENT d'encre (jamais une couleur). */
+.tete-nav a.nav-accomp { display: inline-flex; align-items: center; gap: 8px; }
+.tete-nav a.nav-accomp::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); }
+.tete-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.menu-mobile a.nav-accomp::after { content: ''; display: inline-block; width: .22em; height: .22em; margin-left: .22em; border-radius: 50%; background: var(--orange); vertical-align: .12em; }
+/* Le changement de langue est un BOUTON (globe + code), pas un mot de plus dans la barre :
+   Samer voulait qu'il se voie (12/12/2026). Il se remplit d'encre au survol. */
+.langue { border: 1px solid var(--encre); border-radius: 999px; color: var(--encre); min-height: 36px; padding: 0 14px 0 10px; gap: 6px; font-weight: 500; margin-right: 6px; }
+.langue::before { content: ''; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E") center / contain no-repeat; }
+.langue:hover { background: var(--encre); color: var(--papier); }
+.langue:hover::before { filter: invert(1); }
 /* Sur le haut orange, l'en-tête (translucide) tourne au pêche et le mot orange y perd son
    contraste : sur cette page seulement, il est presque opaque. */
 .page-accompagnement .tete { background: rgba(247,247,245,.96); }

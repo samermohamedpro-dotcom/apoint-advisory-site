@@ -36,6 +36,28 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ── 0. La langue d'arrivée (12/12/2026) ──────────────────────────────────
+     Samer : « qu'on atterrisse sur la page française directement ». Seule la PORTE
+     change : un navigateur en français qui arrive sur l'accueil anglais (`/`) est
+     envoyé sur `/fr/`. Les autres pages ne bougent pas — on y arrive par un lien
+     choisi (une publicité, un message). Le choix du bouton de langue se retient : qui
+     clique « EN » depuis le français n'est pas renvoyé au français. L'adresse du
+     français est celle que la page déclare déjà (`hreflang="fr"`), jamais écrite ici.
+     Google ne lit pas ce script : les deux langues restent indexées comme avant. */
+  var MEMO = 'apoint-langue';
+  try {
+    $$('a.langue').forEach(function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem(MEMO, a.getAttribute('hreflang')); } catch (e) {} });
+    });
+    var versFr = $('link[rel="alternate"][hreflang="fr"]');
+    var choisie = null; try { choisie = localStorage.getItem(MEMO); } catch (e) {}
+    if (location.pathname === '/' && versFr && choisie !== 'en' &&
+        /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '')) {
+      location.replace(versFr.href);
+      return;
+    }
+  } catch (e) {}
+
   /* ── 1. Le menu du téléphone ──────────────────────────────────────────── */
   var burger = $('#burger'), menu = $('#menu-mobile');
   function basculerMenu(ouvrir) {

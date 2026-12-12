@@ -625,27 +625,61 @@ html.anime .avance i::after { content: ''; position: absolute; right: -4px; top:
 .logo-shemsu { height: clamp(30px, 2.8vw, 44px); }
 .hero-produit:has(.logo-shemsu) { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 14px; }
 
-/* ── L'accueil : les deux systèmes côte à côte ──────────────────────────────────────────────────────── */
-.hero-deux { padding-bottom: clamp(32px, 4vw, 56px); }
-.hero-titre-deux { font-size: clamp(54px, 8.4vw, 140px); max-width: 11em; }
-.hero-deux .hero-sous { margin-top: clamp(20px, 2.4vw, 36px); max-width: 24em; }
-.paire { padding-top: 0; }
-.paire-grille { display: grid; gap: 64px; }
-@media (min-width: 900px) { .paire-grille { grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 96px); } }
-/* Le geste des rangées : un filet d'encre au-dessus de chaque système, et les deux à
-   égalité — même logo, même taille, même nombre de phrases. */
-.paire-col { border-top: 2px solid var(--encre); padding-top: clamp(22px, 2.4vw, 32px); display: flex; flex-direction: column; }
-.paire-logo a { display: inline-block; color: var(--encre); }
-.paire-logo .logo-merkhet { height: clamp(40px, 3.8vw, 60px); }
-.paire-pour { margin-top: 12px; color: var(--gris); font-size: 16px; }
-.paire-douleur { margin-top: clamp(22px, 2.6vw, 36px); }
-.paire-douleur p {
-  font-weight: 700; font-variation-settings: 'wdth' 62.5, 'wght' 700;
-  font-size: clamp(28px, 3vw, 46px); line-height: 1.02; letter-spacing: -0.015em;
+/* ── L'accueil — « un écran, une idée » (Samer, 12/12/2026) ────────────────────────────────
+   Choisi sur captures contre A, « les tuiles » ; il remplace les deux colonnes à égalité du
+   25/09/2026. Une idée par bloc, comme une page produit d'Apple ; ce qu'on en a repris et ce
+   qu'on en a écarté est écrit dans `6-SITE/CONSEIL-2026-12-12 l'accueil en dix secondes.md`.
+   Aucune animation neuve : la page se lit au téléphone, et le plafond d'habillage tient tant
+   qu'aucune publicité ne peut amener de visiteurs (règle « le produit ne se vend pas avant
+   d'exister »). */
+/* Le premier écran : le titre et l'appel, seuls. `min-height` et non `height` : à 568 px de
+   haut, le contenu pousse la section au lieu d'être coupé (mesures.mjs § 3 bis). */
+.hero-accueil { min-height: 100svh; display: flex; align-items: center; }
+.hero-titre-accueil, .lang-fr .hero-titre-accueil { font-size: clamp(60px, 10.4vw, 184px); max-width: 10em; }
+/* Le centrage donne déjà l'air : le haut de l'en-tête n'a besoin que d'une marge courte. Et
+   sur un écran bas (iPhone SE, 568 px), le titre se resserre — l'appel finissait 26 px sous la
+   fenêtre en français, mesuré le 12/12/2026 (mesures.mjs § 3 bis). */
+.hero-accueil { padding-top: calc(var(--tete) + clamp(16px, 4vw, 48px)); }
+@media (max-height: 620px) {
+  .hero-titre-accueil, .lang-fr .hero-titre-accueil { font-size: clamp(46px, 8vw, 120px); }
+  .hero-accueil .hero-sous { font-size: 19px; }
 }
-.paire-tel { margin-top: clamp(32px, 4vw, 56px); display: flex; justify-content: center; }
-.paire-tel .tel { --w: clamp(220px, 20vw, 280px); }
-.paire-col .actions { margin-top: clamp(28px, 3vw, 40px); }
+.hero-accueil .hero-sous { margin-top: clamp(20px, 2.4vw, 32px); max-width: 26em; }
+.hero-accueil .actions { margin-top: clamp(24px, 3vw, 40px); }
+/* « Deux apps. Deux métiers. » sur un aplat d'encre, avec les trois portes. */
+.deux-apps { background: var(--encre); color: var(--papier); }
+.deux-apps-titre { font-size: clamp(60px, 11vw, 190px); max-width: none; }
+.deux-apps .chapo { max-width: 28em; margin-top: 24px; color: rgba(247,247,245,.78); }
+.portes { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; max-width: 1100px; }
+@media (min-width: 900px) { .portes { grid-template-columns: repeat(3, 1fr); column-gap: clamp(24px, 3vw, 48px); } }
+.portes li { box-shadow: inset 0 1px 0 rgba(247,247,245,.5); }
+.portes a { display: flex; flex-direction: column; gap: 4px; padding: 16px 0 18px; color: var(--papier); text-decoration: none; }
+.porte-qui { color: rgba(247,247,245,.78); font-size: 15px; }
+.porte-quoi { font-weight: 600; font-size: 19px; display: inline-flex; align-items: center; gap: 8px; }
+.porte-quoi::after { content: '\2192'; font-weight: 400; }
+/* Le point orange devant l'accompagnement, comme dans le menu : le TEXTE garde la couleur des
+   deux autres portes (un seul lien en couleur se lirait « tu es ici »). */
+.porte-accomp .porte-quoi::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); flex: none; }
+/* Chaque système en une colonne centrée : le logo, pour qui, une grande phrase, le téléphone. */
+.tuile .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tuile-logo a { display: inline-block; color: var(--encre); }
+.tuile-logo .logo-merkhet { height: clamp(48px, 5vw, 84px); }
+.tuile-pour { margin-top: 14px; color: var(--gris); font-size: 16px; max-width: 34em; }
+.tuile-grand { margin-top: clamp(20px, 2.4vw, 32px); font-size: clamp(32px, 4vw, 64px); line-height: 1.02; max-width: 16em; }
+.tuile-preuve { margin-top: 20px; color: var(--anthracite); font-size: 17px; max-width: 30em; }
+.tuile .actions { justify-content: center; }
+.tuile-tel { margin-top: clamp(36px, 4vw, 64px); display: flex; justify-content: center; }
+.tuile-merkhet { min-height: 100svh; display: flex; align-items: center; }
+.tuile-merkhet .tuile-tel .tel { --w: clamp(270px, 28vw, 400px); }
+.tuile-shemsu .tuile-tel .tel { --w: clamp(230px, 20vw, 300px); }
+/* L'accompagnement : le seul aplat orange de l'accueil (charte, « l'orange ne vit que sur
+   l'accompagnement »). Tout est à l'ENCRE dessus. */
+.pour-toi { background: var(--orange); }
+.pour-toi-titre { font-size: clamp(48px, 7vw, 120px); max-width: 9em; }
+.pour-toi .chapo { color: var(--encre); max-width: 30em; }
+.pour-toi .btn-primaire { background: var(--encre); color: var(--papier); }
+.pour-toi .btn-second { box-shadow: inset 0 0 0 1px var(--encre); }
+.h-large { max-width: 14em; }
 
 
 /* ── Le téléphone de Shemsu — les briques du téléphone de Merkhet, plus quatre ── */
@@ -667,8 +701,8 @@ html.anime .avance i::after { content: ''; position: absolute; right: -4px; top:
 .t-alerte .t-ic { flex: none; width: 1.3em; height: 1.3em; }
 
 /* La couleur de Shemsu : la couleur de SON APP, donc dans son téléphone — le bandeau, ce qui
-   est plein, ce qui est choisi, l'onglet actif — et le filet au-dessus de sa colonne. */
-.paire-shemsu { border-top-color: var(--shemsu); }
+   est plein, ce qui est choisi, l'onglet actif. (Le filet de sa colonne à l'accueil est parti
+   le 12/12/2026 avec les deux colonnes.) */
 /* La saisie de Shemsu vient sous l'échelle, séparée d'elle par de l'air : collée au filet, la
    phrase « request page included » se lisait comme sa légende (vu le 25/09/2026). */
 .temps-shemsu { margin-top: clamp(36px, 4vw, 56px); }

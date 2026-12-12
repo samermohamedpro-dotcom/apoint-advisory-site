@@ -646,6 +646,8 @@ html.anime .avance i::after { content: ''; position: absolute; right: -4px; top:
 }
 .hero-accueil .hero-sous { margin-top: clamp(20px, 2.4vw, 32px); max-width: 26em; }
 .hero-accueil .actions { margin-top: clamp(24px, 3vw, 40px); }
+/* Sous le bouton du premier écran (12/12/2026) : ce que coûte d'écrire — rien — et ce qu'on reçoit. */
+.hero-note { margin-top: 12px; color: var(--gris); font-size: 15px; max-width: 33em; }
 /* « Deux apps. Deux métiers. » sur un aplat d'encre, avec les trois portes. */
 .deux-apps { background: var(--encre); color: var(--papier); }
 .deux-apps-titre { font-size: clamp(60px, 11vw, 190px); max-width: none; }

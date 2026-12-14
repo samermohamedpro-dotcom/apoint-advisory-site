@@ -534,6 +534,14 @@ html.anime .avance i::after { content: ''; position: absolute; right: -4px; top:
 /* ── Listes, points, duo ──────────────────────────────────────────────────── */
 .liste li { padding: 10px 0; border-bottom: 1px solid var(--filet); break-inside: avoid; }
 .liste-non li { color: var(--gris); }
+/* Les demandes payantes (14/12/2026) : le nom à gauche, le montant à droite, un filet. */
+.demandes { list-style: none; padding: 0; margin: clamp(32px, 4vw, 56px) 0 0; max-width: 44em; }
+.demande { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; box-shadow: inset 0 1px 0 var(--filet); }
+.demande-nom { font-size: 17px; line-height: 1.4; }
+.demande-prix { flex: none; text-align: right; }
+.demande-devis { font-size: 17px; font-weight: 600; white-space: nowrap; }
+.demandes-regles { list-style: none; padding: 0; margin-top: 28px; max-width: 34em; }
+.demandes-regles li { font-size: 16px; font-weight: 500; padding: 4px 0; }
 .points { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px clamp(24px, 4vw, 64px); }
 .points-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .point { padding-top: 16px; box-shadow: inset 0 1px 0 var(--encre); }
